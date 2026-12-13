@@ -1,0 +1,8 @@
+relationship ceaf659c-c2e0-469e-80e7-be4f74d49fef
+	fromColumn: Clients_by_Year.'Client ID'
+	toColumn: Clients.'Client ID'
+
+relationship 037567de-6e3c-469c-8677-75a1d7946cf2
+	fromColumn: Segments.'Client ID'
+	toColumn: Clients.'Client ID'
+

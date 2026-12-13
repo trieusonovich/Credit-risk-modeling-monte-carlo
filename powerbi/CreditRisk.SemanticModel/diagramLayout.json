@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.36163941535983,
+            "y": 25
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "9832042a-295b-4956-8343-9ae012cc69c2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.3616394153598,
+            "y": 63
+          },
+          "nodeIndex": "MC_Summary",
+          "nodeLineageTag": "e2c91542-40b6-4a3e-9403-ea2050313528",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.1847511806298,
+            "y": -24.999999999999972
+          },
+          "nodeIndex": "Clients",
+          "nodeLineageTag": "09a61807-1a04-4a1e-9af4-5a02fe3b625e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.36163941535983,
+            "y": 2.3249926324348849
+          },
+          "nodeIndex": "Clients_by_Year",
+          "nodeLineageTag": "0545e60b-ce66-4634-883f-32d851ddb73f",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.3616394153598,
+            "y": 27
+          },
+          "nodeIndex": "Logit_Coefficients",
+          "nodeLineageTag": "e9b9dd26-2264-4883-b204-9572d418ce47",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704.3616394153598,
+            "y": 63
+          },
+          "nodeIndex": "Monte_Carlo",
+          "nodeLineageTag": "1ee1e929-d8e9-4233-a53b-af7c924a2389",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 6.0651091773420092
+          },
+          "nodeIndex": "Segments",
+          "nodeLineageTag": "de234b86-c7b4-4aae-a73d-b890ee73b218",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Tất cả các bảng",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Tất cả các bảng",
+  "defaultDiagram": "Tất cả các bảng"
+}

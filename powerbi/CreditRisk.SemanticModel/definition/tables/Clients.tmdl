@@ -1,0 +1,425 @@
+table Clients
+	lineageTag: 09a61807-1a04-4a1e-9af4-5a02fe3b625e
+
+	column 'Client ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: ba2a5c9a-5f73-4773-81ca-059bba5f3719
+		summarizeBy: none
+		sourceColumn: Client ID
+
+		annotation SummarizationSetBy = User
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: f59e6698-aef7-4ad5-a05b-fd7f62ee49c2
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = User
+
+	column 'Age Group Code'
+		dataType: string
+		lineageTag: 9e71ae37-e5bb-409c-92b9-8d4735c08288
+		summarizeBy: none
+		sourceColumn: Age Group Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Education Code'
+		dataType: string
+		lineageTag: 9873a497-1e2c-42d2-90a5-b34e9faa5c21
+		summarizeBy: none
+		sourceColumn: Education Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Credit Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3577ad84-92ed-4538-96a0-91f17abbf49a
+		summarizeBy: none
+		sourceColumn: Credit Score
+
+		annotation SummarizationSetBy = User
+
+	column 'Annual Income'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9406bd71-8c7d-42d6-9cee-7cac94fc8f22
+		summarizeBy: none
+		sourceColumn: Annual Income
+
+		annotation SummarizationSetBy = User
+
+	column DTI
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 97c6f413-bad7-4e22-adb8-1c06b8305974
+		summarizeBy: none
+		sourceColumn: DTI
+
+		annotation SummarizationSetBy = User
+
+	column 'Years Employed'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a2adfeff-3f60-4f96-bc25-8eb7edced12a
+		summarizeBy: none
+		sourceColumn: Years Employed
+
+		annotation SummarizationSetBy = User
+
+	column 'Log Avg Balance'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7a08c2d7-5180-4df4-9ccb-d81e75ebb636
+		summarizeBy: none
+		sourceColumn: Log Avg Balance
+
+		annotation SummarizationSetBy = User
+
+	column 'Monthly Transactions'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0954e0c4-7d96-40c7-80f0-8a0a03772ab1
+		summarizeBy: none
+		sourceColumn: Monthly Transactions
+
+		annotation SummarizationSetBy = User
+
+	column LTI
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8be67c52-b9a4-4408-9ba2-4a26effbd7d5
+		summarizeBy: none
+		sourceColumn: LTI
+
+		annotation SummarizationSetBy = User
+
+	column 'Loan Amount S'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9dd1ac01-fb59-45ff-a90a-5e236da9fc2e
+		summarizeBy: none
+		sourceColumn: Loan Amount S
+
+		annotation SummarizationSetBy = User
+
+	column 'Rate Year 1'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f0ebd857-c4b9-4187-9d9e-4f10c8d1d8ac
+		summarizeBy: none
+		sourceColumn: Rate Year 1
+
+		annotation SummarizationSetBy = User
+
+	column 'Rate Year 2'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 6a807570-811a-4b59-b107-72f7ef48b6d0
+		summarizeBy: none
+		sourceColumn: Rate Year 2
+
+		annotation SummarizationSetBy = User
+
+	column 'Rate Year 3'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 68cba3b6-a513-40e0-973c-918982acf5c2
+		summarizeBy: none
+		sourceColumn: Rate Year 3
+
+		annotation SummarizationSetBy = User
+
+	column 'Rate Year 4'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8a46dae7-da40-4171-8922-105dd4fff475
+		summarizeBy: none
+		sourceColumn: Rate Year 4
+
+		annotation SummarizationSetBy = User
+
+	column 'Rate Year 5'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8da4fa91-062a-4afd-8324-d4643da46cba
+		summarizeBy: none
+		sourceColumn: Rate Year 5
+
+		annotation SummarizationSetBy = User
+
+	column 'Collateral Value'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9b5d0f2e-19a6-4701-a115-c55482276032
+		summarizeBy: none
+		sourceColumn: Collateral Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Default Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: c61544a5-7988-4459-954d-0650350cb9c1
+		summarizeBy: none
+		sourceColumn: Default Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Actual Loss'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: abe1a26e-0561-44e2-a6b3-d159e38bf4fb
+		summarizeBy: none
+		sourceColumn: Actual Loss
+
+		annotation SummarizationSetBy = User
+
+	column 'Default Flag'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d442823-1a15-483d-b5a4-0568bd45510c
+		summarizeBy: none
+		sourceColumn: Default Flag
+
+		annotation SummarizationSetBy = User
+
+	column P1
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 33b767c9-ad2f-41cf-8fb9-79bc9e314558
+		summarizeBy: none
+		sourceColumn: P1
+
+		annotation SummarizationSetBy = User
+
+	column P2
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 073b7795-26b4-4170-b40d-fa5408f67368
+		summarizeBy: none
+		sourceColumn: P2
+
+		annotation SummarizationSetBy = User
+
+	column P3
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 8278e88a-fa5e-4a9d-9a5e-ce976037142b
+		summarizeBy: none
+		sourceColumn: P3
+
+		annotation SummarizationSetBy = User
+
+	column P4
+		dataType: double
+		formatString: 0.00%
+		lineageTag: c57402eb-b12a-4ba3-a05b-19f82e27bc04
+		summarizeBy: none
+		sourceColumn: P4
+
+		annotation SummarizationSetBy = User
+
+	column P5
+		dataType: double
+		formatString: 0.00%
+		lineageTag: ccd52786-c7fd-45b7-afdc-26f8fa7b8e4f
+		summarizeBy: none
+		sourceColumn: P5
+
+		annotation SummarizationSetBy = User
+
+	column PD
+		dataType: double
+		formatString: 0.00%
+		lineageTag: f3424c2f-249e-4fd6-97bf-69f6b6d21ef2
+		summarizeBy: none
+		sourceColumn: PD
+
+		annotation SummarizationSetBy = User
+
+	column x1
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 03c44245-6172-45d9-822c-d906ff10aaf5
+		summarizeBy: none
+		sourceColumn: x1
+
+		annotation SummarizationSetBy = User
+
+	column x2
+		dataType: double
+		formatString: #,0.00
+		lineageTag: da8c3a37-2eb4-4b07-b5f1-645bf348d556
+		summarizeBy: none
+		sourceColumn: x2
+
+		annotation SummarizationSetBy = User
+
+	column x3
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7e45a556-702c-48e0-9af2-92a4fad5e20d
+		summarizeBy: none
+		sourceColumn: x3
+
+		annotation SummarizationSetBy = User
+
+	column x4
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 60a3cd8e-88b5-478f-9075-34d49c2de643
+		summarizeBy: none
+		sourceColumn: x4
+
+		annotation SummarizationSetBy = User
+
+	column x5
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 547e8a6a-e0cc-47c1-a261-78b3f0476529
+		summarizeBy: none
+		sourceColumn: x5
+
+		annotation SummarizationSetBy = User
+
+	column 'Client EL'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ad3dafb5-94b4-4486-8933-a8ac352f97dc
+		summarizeBy: none
+		sourceColumn: Client EL
+
+		annotation SummarizationSetBy = User
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: 8353f173-6cde-4528-aa8e-4e1aeb33a9cd
+		summarizeBy: none
+		sourceColumn: Age Group
+		sortByColumn: 'Age Group Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Age Group Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a430308-c74b-47f7-a1d9-7109cec4ed6b
+		summarizeBy: none
+		sourceColumn: Age Group Order
+
+		annotation SummarizationSetBy = User
+
+	column Education
+		dataType: string
+		lineageTag: 4a50e320-fc48-48fd-82a0-fea3ced97658
+		summarizeBy: none
+		sourceColumn: Education
+		sortByColumn: 'Education Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Education Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 472847ac-9d8e-4ee2-86c8-7f94e25ce1e9
+		summarizeBy: none
+		sourceColumn: Education Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Credit Score Band'
+		dataType: string
+		lineageTag: 07af2d7f-3925-4450-a835-c1119f1de96b
+		summarizeBy: none
+		sourceColumn: Credit Score Band
+		sortByColumn: 'Credit Score Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Credit Score Band Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 371672fa-d306-4d99-8302-af770177de37
+		summarizeBy: none
+		sourceColumn: Credit Score Band Order
+
+		annotation SummarizationSetBy = User
+
+	column 'DTI Band'
+		dataType: string
+		lineageTag: 49271c82-3704-49dc-a1f0-e80ff187793e
+		summarizeBy: none
+		sourceColumn: DTI Band
+		sortByColumn: 'DTI Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'DTI Band Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 49aff81e-5ea7-4fda-ac86-2bc38cbb9024
+		summarizeBy: none
+		sourceColumn: DTI Band Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Income Band'
+		dataType: string
+		lineageTag: d8824c20-9a35-4557-bc7d-4c95723a58b6
+		summarizeBy: none
+		sourceColumn: Income Band
+		sortByColumn: 'Income Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Income Band Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 09978a4b-b2ec-4725-8373-36ea2da5c3a0
+		summarizeBy: none
+		sourceColumn: Income Band Order
+
+		annotation SummarizationSetBy = User
+
+	column 'PD Risk Decile'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e814407-a9d3-4799-a2a6-e7bc33dd5794
+		summarizeBy: none
+		sourceColumn: PD Risk Decile
+
+		annotation SummarizationSetBy = User
+
+	column 'Actual Status'
+		dataType: string
+		lineageTag: 2456774f-a2fa-4c2a-865e-2d8c64dd5c1c
+		summarizeBy: none
+		sourceColumn: Actual Status
+
+		annotation SummarizationSetBy = User
+
+	partition Clients = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    Sheet = Source{[Item="clients",Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"client_id", "age", "age_group_code", "education_code", "credit_score", "annual_income", "dti", "years_employed", "log_avg_balance", "monthly_transactions", "lti", "loan_amount", "rate_y1", "rate_y2", "rate_y3", "rate_y4", "rate_y5", "collateral_value", "default_year", "actual_loss", "default_flag", "P1", "P2", "P3", "P4", "P5", "PD", "x1", "x2", "x3", "x4", "x5", "client_EL", "age_group", "age_group_order", "education", "education_order", "credit_score_band", "credit_score_band_order", "dti_band", "dti_band_order", "income_band", "income_band_order", "pd_risk_decile", "actual_status"}),
+				    Renamed = Table.RenameColumns(Selected, {{"client_id", "Client ID"}, {"age", "Age"}, {"age_group_code", "Age Group Code"}, {"education_code", "Education Code"}, {"credit_score", "Credit Score"}, {"annual_income", "Annual Income"}, {"dti", "DTI"}, {"years_employed", "Years Employed"}, {"log_avg_balance", "Log Avg Balance"}, {"monthly_transactions", "Monthly Transactions"}, {"lti", "LTI"}, {"loan_amount", "Loan Amount S"}, {"rate_y1", "Rate Year 1"}, {"rate_y2", "Rate Year 2"}, {"rate_y3", "Rate Year 3"}, {"rate_y4", "Rate Year 4"}, {"rate_y5", "Rate Year 5"}, {"collateral_value", "Collateral Value"}, {"default_year", "Default Year"}, {"actual_loss", "Actual Loss"}, {"default_flag", "Default Flag"}, {"P1", "P1"}, {"P2", "P2"}, {"P3", "P3"}, {"P4", "P4"}, {"P5", "P5"}, {"PD", "PD"}, {"x1", "x1"}, {"x2", "x2"}, {"x3", "x3"}, {"x4", "x4"}, {"x5", "x5"}, {"client_EL", "Client EL"}, {"age_group", "Age Group"}, {"age_group_order", "Age Group Order"}, {"education", "Education"}, {"education_order", "Education Order"}, {"credit_score_band", "Credit Score Band"}, {"credit_score_band_order", "Credit Score Band Order"}, {"dti_band", "DTI Band"}, {"dti_band_order", "DTI Band Order"}, {"income_band", "Income Band"}, {"income_band_order", "Income Band Order"}, {"pd_risk_decile", "PD Risk Decile"}, {"actual_status", "Actual Status"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Client ID", Int64.Type}, {"Age", Int64.Type}, {"Age Group Code", type text}, {"Education Code", type text}, {"Credit Score", Int64.Type}, {"Annual Income", type number}, {"DTI", type number}, {"Years Employed", type number}, {"Log Avg Balance", type number}, {"Monthly Transactions", Int64.Type}, {"LTI", type number}, {"Loan Amount S", type number}, {"Rate Year 1", type number}, {"Rate Year 2", type number}, {"Rate Year 3", type number}, {"Rate Year 4", type number}, {"Rate Year 5", type number}, {"Collateral Value", type number}, {"Default Year", Int64.Type}, {"Actual Loss", type number}, {"Default Flag", Int64.Type}, {"P1", type number}, {"P2", type number}, {"P3", type number}, {"P4", type number}, {"P5", type number}, {"PD", type number}, {"x1", type number}, {"x2", type number}, {"x3", type number}, {"x4", type number}, {"x5", type number}, {"Client EL", type number}, {"Age Group", type text}, {"Age Group Order", Int64.Type}, {"Education", type text}, {"Education Order", Int64.Type}, {"Credit Score Band", type text}, {"Credit Score Band Order", Int64.Type}, {"DTI Band", type text}, {"DTI Band Order", Int64.Type}, {"Income Band", type text}, {"Income Band Order", Int64.Type}, {"PD Risk Decile", Int64.Type}, {"Actual Status", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,140 @@
+table _Measures
+	lineageTag: 9832042a-295b-4956-8343-9ae012cc69c2
+
+	measure 'Number of Clients' = COUNTROWS('Clients')
+		formatString: #,0
+		lineageTag: 012a8a80-2795-4986-9e2e-15858e1ac300
+
+	measure 'Loan Portfolio (bn)' = DIVIDE(SUM('Clients'[Loan Amount S]), 1000)
+		formatString: #,0.0
+		lineageTag: 01414f75-bde4-4dba-9e73-17e1e99d828e
+
+	measure 'Average PD' = AVERAGE('Clients'[PD])
+		formatString: 0.00%
+		lineageTag: 3ec1eefa-2add-4331-a90f-3f086a55697b
+
+	measure 'EL (bn)' = DIVIDE(SUM('Clients'[Client EL]), 1000)
+		formatString: #,0.0
+		lineageTag: d7e300cc-cf45-482b-bc16-ef7d14cf9e0a
+
+	measure 'EL / Portfolio' = DIVIDE(SUM('Clients'[Client EL]), SUM('Clients'[Loan Amount S]))
+		formatString: 0.00%
+		lineageTag: b8bf8c90-c6b2-492f-b27c-31303587fd27
+
+	measure 'Actual Default Rate' = AVERAGE('Clients'[Default Flag])
+		formatString: 0.00%
+		lineageTag: 7b0a1de0-5739-4b65-963e-493dd015d80a
+
+	measure 'Actual Loss (bn)' = DIVIDE(SUM('Clients'[Actual Loss]), 1000)
+		formatString: #,0.0
+		lineageTag: dc4be6dc-487f-4c4a-af29-2e5a36827787
+
+	measure 'Segment EL (bn)' = DIVIDE(SUMX('Segments', RELATED('Clients'[Client EL])), 1000)
+		formatString: #,0.0
+		lineageTag: 139b1432-62e4-4d1f-8ef4-2a73162adda2
+
+	measure 'Segment PD' = AVERAGEX('Segments', RELATED('Clients'[PD]))
+		formatString: 0.00%
+		lineageTag: a6c83e26-e259-4fc3-93b2-d8687176af6b
+
+	measure 'Average P of Year' = AVERAGE('Clients_by_Year'[P])
+		formatString: 0.00%
+		lineageTag: a7f96418-8ec6-43a0-9722-7ec67520450b
+
+	measure 'μ of Year (bn)' = DIVIDE(SUM('Clients_by_Year'[Expected Loss of Year]), 1000)
+		formatString: #,0.0
+		lineageTag: a4b869b8-10c8-45a0-9925-e18d365c6a88
+
+	measure 'Actual Default Rate of Year' = AVERAGE('Clients_by_Year'[Default in Year])
+		formatString: 0.00%
+		lineageTag: 4022c561-00ad-4723-8e01-c99c4761f302
+
+	measure 'Cumulative PD' =
+			VAR n = MAX('Clients_by_Year'[Year])
+			RETURN
+			    CALCULATE(
+			        DIVIDE(SUM('Clients_by_Year'[P]), DISTINCTCOUNT('Clients_by_Year'[Client ID])),
+			        REMOVEFILTERS('Clients_by_Year'[Year Label]),
+			        'Clients_by_Year'[Year] <= n
+			    )
+		formatString: 0.00%
+		lineageTag: f986eb37-6f19-4938-8555-35fb7ef9804c
+
+	measure 'Number of Simulations' = COUNTROWS('Monte_Carlo')
+		formatString: #,0
+		lineageTag: 7791e3c2-5b5b-42c9-9065-3bc082571da6
+
+	measure 'Simulated EL (bn)' = CALCULATE(AVERAGE('Monte_Carlo'[Total Loss (bn)]), ALL('Monte_Carlo'))
+		formatString: #,0.00
+		lineageTag: a13d209f-b56e-47fa-93ed-a04a6a20051f
+
+	measure 'Std Deviation (bn)' = CALCULATE(STDEV.S('Monte_Carlo'[Total Loss (bn)]), ALL('Monte_Carlo'))
+		formatString: #,0.00
+		lineageTag: 18917ba0-766b-4736-bc5d-198bebe93556
+
+	measure 'VaR 95% (bn)' = CALCULATE(PERCENTILE.INC('Monte_Carlo'[Total Loss (bn)], 0.95), ALL('Monte_Carlo'))
+		formatString: #,0.00
+		lineageTag: 1b91dd6f-2da5-4bf6-a87d-9b6bbfeefb5b
+
+	measure 'VaR 99% (bn)' = CALCULATE(PERCENTILE.INC('Monte_Carlo'[Total Loss (bn)], 0.99), ALL('Monte_Carlo'))
+		formatString: #,0.00
+		lineageTag: 499ef3fd-8f87-4200-85e9-011d00d9474e
+
+	measure 'ES 99% (bn)' =
+			VAR v = [VaR 99% (bn)]
+			RETURN
+			    CALCULATE(AVERAGE('Monte_Carlo'[Total Loss (bn)]), ALL('Monte_Carlo'), 'Monte_Carlo'[Total Loss (bn)] >= v)
+		formatString: #,0.00
+		lineageTag: 5c1cef9a-cc44-4481-973a-43a4939fa21e
+
+	measure 'UL 99% (bn)' = [VaR 99% (bn)] - [Simulated EL (bn)]
+		formatString: #,0.00
+		lineageTag: 0bfff589-eceb-4dd6-8dbe-b62cd69b5136
+
+	measure 'Defaults P95' = CALCULATE(PERCENTILE.INC('Monte_Carlo'[Number of Defaults], 0.95), ALL('Monte_Carlo'))
+		formatString: #,0
+		lineageTag: 0ac3c291-61bf-46cc-9ab5-8ea535e89af6
+
+	measure 'Defaults P99' = CALCULATE(PERCENTILE.INC('Monte_Carlo'[Number of Defaults], 0.99), ALL('Monte_Carlo'))
+		formatString: #,0
+		lineageTag: 06a9ee0c-f1ff-4adc-839c-363c110ede49
+
+	measure 'Loss Zone Color' =
+			VAR b = SELECTEDVALUE('Monte_Carlo'[Loss Bin (bn)])
+			RETURN
+			    SWITCH(TRUE(),
+			        ISBLANK(b), "#11865B",
+			        b + 2 > [VaR 99% (bn)], "#D64545",
+			        b + 2 > [VaR 95% (bn)], "#F2B705",
+			        "#11865B")
+		lineageTag: 53c5426e-4d96-437a-949a-e4275ccd935d
+
+	measure 'Defaults Zone Color' =
+			VAR b = SELECTEDVALUE('Monte_Carlo'[Defaults Bin])
+			RETURN
+			    SWITCH(TRUE(),
+			        ISBLANK(b), "#11865B",
+			        b + 10 > [Defaults P99], "#D64545",
+			        b + 10 > [Defaults P95], "#F2B705",
+			        "#11865B")
+		lineageTag: 7054a60c-9cfa-41a8-9c8b-0a9158d519ae
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: 9df9d3f0-ddba-4c32-abe3-d9bfb496612f
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Value = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

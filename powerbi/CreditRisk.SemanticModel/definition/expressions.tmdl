@@ -1,0 +1,7 @@
+expression FilePath = "C:\Users\Sonovich\Downloads\credit-risk-repo\credit-risk-repo\data\credit_risk_data.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8e4cceda-8994-4b3f-90b2-c713eeedfeff
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+

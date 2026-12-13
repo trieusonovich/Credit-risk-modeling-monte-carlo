@@ -1,0 +1,72 @@
+table Monte_Carlo
+	lineageTag: 1ee1e929-d8e9-4233-a53b-af7c924a2389
+
+	column Simulation
+		dataType: int64
+		formatString: 0
+		lineageTag: 473eedab-990d-4c84-8362-27415021aeb8
+		summarizeBy: none
+		sourceColumn: Simulation
+
+		annotation SummarizationSetBy = User
+
+	column 'Total Loss (mn)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d5a03e19-79ed-4a61-af28-25060389754a
+		summarizeBy: none
+		sourceColumn: Total Loss (mn)
+
+		annotation SummarizationSetBy = User
+
+	column 'Total Loss (bn)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c47ae98f-0c4e-427f-b7ef-d8d5abfaa610
+		summarizeBy: none
+		sourceColumn: Total Loss (bn)
+
+		annotation SummarizationSetBy = User
+
+	column 'Number of Defaults'
+		dataType: int64
+		formatString: 0
+		lineageTag: d7faa3d6-39ea-49d5-8c53-13b08b7741b3
+		summarizeBy: none
+		sourceColumn: Number of Defaults
+
+		annotation SummarizationSetBy = User
+
+	column 'Loss Bin (bn)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4640db66-faff-40cc-9961-7093332158cf
+		summarizeBy: none
+		sourceColumn: Loss Bin (bn)
+
+		annotation SummarizationSetBy = User
+
+	column 'Defaults Bin'
+		dataType: int64
+		formatString: 0
+		lineageTag: f2bb1be4-d7a1-4078-8f2f-b0f4f0bed788
+		summarizeBy: none
+		sourceColumn: Defaults Bin
+
+		annotation SummarizationSetBy = User
+
+	partition Monte_Carlo = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    Sheet = Source{[Item="monte_carlo",Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"simulation", "total_loss_mn", "total_loss_bn", "n_defaults", "loss_bin_bn", "defaults_bin"}),
+				    Renamed = Table.RenameColumns(Selected, {{"simulation", "Simulation"}, {"total_loss_mn", "Total Loss (mn)"}, {"total_loss_bn", "Total Loss (bn)"}, {"n_defaults", "Number of Defaults"}, {"loss_bin_bn", "Loss Bin (bn)"}, {"defaults_bin", "Defaults Bin"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Simulation", Int64.Type}, {"Total Loss (mn)", type number}, {"Total Loss (bn)", type number}, {"Number of Defaults", Int64.Type}, {"Loss Bin (bn)", Int64.Type}, {"Defaults Bin", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

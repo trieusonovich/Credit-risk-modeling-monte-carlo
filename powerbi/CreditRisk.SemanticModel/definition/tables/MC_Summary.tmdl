@@ -1,0 +1,62 @@
+table MC_Summary
+	lineageTag: e2c91542-40b6-4a3e-9403-ea2050313528
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 04968f4c-eb21-40dc-a427-3eebe0c9ff2e
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = User
+
+	column Metric
+		dataType: string
+		lineageTag: b1d2abc2-8618-491d-a696-e4f3fa1e3341
+		summarizeBy: none
+		sourceColumn: Metric
+		sortByColumn: ID
+
+		annotation SummarizationSetBy = User
+
+	column Value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 82f84e33-d8d4-4138-9027-3a9c3ed17f7b
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Value (text)'
+		dataType: string
+		lineageTag: 8c70afce-8679-4231-bc6e-19744622f719
+		summarizeBy: none
+		sourceColumn: Value (text)
+
+		annotation SummarizationSetBy = User
+
+	column 'Metric (short)'
+		dataType: string
+		lineageTag: f4ce7ea4-cdb4-496c-93e1-9eac9f813d07
+		summarizeBy: none
+		sourceColumn: Metric (short)
+		sortByColumn: ID
+
+		annotation SummarizationSetBy = User
+
+	partition MC_Summary = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    Sheet = Source{[Item="mc_summary",Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"id", "metric", "value", "value_text", "short_label"}),
+				    Renamed = Table.RenameColumns(Selected, {{"id", "ID"}, {"metric", "Metric"}, {"value", "Value"}, {"value_text", "Value (text)"}, {"short_label", "Metric (short)"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"ID", Int64.Type}, {"Metric", type text}, {"Value", type number}, {"Value (text)", type text}, {"Metric (short)", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

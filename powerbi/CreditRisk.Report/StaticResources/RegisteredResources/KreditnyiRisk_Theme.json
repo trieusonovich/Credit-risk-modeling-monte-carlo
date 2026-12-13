@@ -1,0 +1,82 @@
+{
+  "name": "KreditnyiRisk",
+  "dataColors": [
+    "#2DBE7E",
+    "#F2B705",
+    "#0B4F3C",
+    "#D64545",
+    "#7FD4A8",
+    "#F7D154",
+    "#1F6F8B",
+    "#9B8BD8"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#123B2E",
+  "tableAccent": "#11865B",
+  "good": "#2DBE7E",
+  "neutral": "#F2B705",
+  "bad": "#D64545",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#5E7A6E",
+      "fontSize": 10
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B4F3C",
+      "fontSize": 13
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B4F3C",
+      "fontSize": 12
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B4F3C",
+      "fontSize": 22
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualTooltip": [
+          {
+            "background": "#FFFFFF",
+            "titleFontColor": "#5E7A6E",
+            "valueFontColor": "#0B4F3C"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0B4F3C"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

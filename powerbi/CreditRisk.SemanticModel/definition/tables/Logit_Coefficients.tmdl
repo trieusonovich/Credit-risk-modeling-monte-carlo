@@ -1,0 +1,111 @@
+table Logit_Coefficients
+	lineageTag: e9b9dd26-2264-4883-b204-9572d418ce47
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d67cca3-13a4-41e5-8a9c-9ae4f92c46c1
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = User
+
+	column Variable
+		dataType: string
+		lineageTag: 7a38ac66-2af4-4c5e-ba37-509cf8eabb87
+		summarizeBy: none
+		sourceColumn: Variable
+
+		annotation SummarizationSetBy = User
+
+	column 'Variable Group'
+		dataType: string
+		lineageTag: 1b53b562-2f55-4e73-8000-8f4982b9a895
+		summarizeBy: none
+		sourceColumn: Variable Group
+
+		annotation SummarizationSetBy = User
+
+	column 'Display Name'
+		dataType: string
+		lineageTag: 29849770-c116-450e-a47b-6621b2e151b6
+		summarizeBy: none
+		sourceColumn: Display Name
+
+		annotation SummarizationSetBy = User
+
+	column Coefficient
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ad8869ad-6735-4936-b049-ed6c6f0456af
+		summarizeBy: none
+		sourceColumn: Coefficient
+
+		annotation SummarizationSetBy = User
+
+	column 'Std Error'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3b9f4bef-466a-4041-915e-21e98c0dc005
+		summarizeBy: none
+		sourceColumn: Std Error
+
+		annotation SummarizationSetBy = User
+
+	column z
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1872eade-7b32-4cef-9094-73f380b3c17b
+		summarizeBy: none
+		sourceColumn: z
+
+		annotation SummarizationSetBy = User
+
+	column p-value
+		dataType: string
+		lineageTag: 7fca6fdd-17b3-4ddb-968b-6b386dfa3b04
+		summarizeBy: none
+		sourceColumn: p-value
+
+		annotation SummarizationSetBy = User
+
+	column Effect
+		dataType: string
+		lineageTag: 1909a0f9-1b06-4c24-ac87-afa1fb696df2
+		summarizeBy: none
+		sourceColumn: Effect
+
+		annotation SummarizationSetBy = User
+
+	column 'Odds Ratio'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fafe322d-56bc-464b-95b5-52c7f61fa86a
+		summarizeBy: none
+		sourceColumn: Odds Ratio
+
+		annotation SummarizationSetBy = User
+
+	column Interpretation
+		dataType: string
+		lineageTag: a915278d-159e-4cad-a7bb-095a16e601bf
+		summarizeBy: none
+		sourceColumn: Interpretation
+
+		annotation SummarizationSetBy = User
+
+	partition Logit_Coefficients = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    Sheet = Source{[Item="logit_coefficients",Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"id", "variable", "variable_group", "display_name", "coefficient", "std_error", "z", "p_value", "effect", "odds_ratio", "interpretation"}),
+				    Renamed = Table.RenameColumns(Selected, {{"id", "ID"}, {"variable", "Variable"}, {"variable_group", "Variable Group"}, {"display_name", "Display Name"}, {"coefficient", "Coefficient"}, {"std_error", "Std Error"}, {"z", "z"}, {"p_value", "p-value"}, {"effect", "Effect"}, {"odds_ratio", "Odds Ratio"}, {"interpretation", "Interpretation"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"ID", Int64.Type}, {"Variable", type text}, {"Variable Group", type text}, {"Display Name", type text}, {"Coefficient", type number}, {"Std Error", type number}, {"z", type number}, {"p-value", type text}, {"Effect", type text}, {"Odds Ratio", type number}, {"Interpretation", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,65 @@
+table Segments
+	lineageTag: de234b86-c7b4-4aae-a73d-b890ee73b218
+
+	column 'Client ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f6ad557-7ac0-4d5e-b329-67817013190b
+		summarizeBy: none
+		sourceColumn: Client ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Segment Type'
+		dataType: string
+		lineageTag: 40003707-9b00-461d-af90-7934660324d9
+		summarizeBy: none
+		sourceColumn: Segment Type
+		sortByColumn: 'Segment Type Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Segment Type Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5ae90469-2ffd-46f2-9e36-c35705ac51d0
+		summarizeBy: none
+		sourceColumn: Segment Type Order
+
+		annotation SummarizationSetBy = User
+
+	column Segment
+		dataType: string
+		lineageTag: 747b2a2b-fa97-48cb-819b-d00721215183
+		summarizeBy: none
+		sourceColumn: Segment
+		sortByColumn: 'Segment Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Segment Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 96898a4b-691f-462a-9e89-abdee1cb41b9
+		summarizeBy: none
+		sourceColumn: Segment Order
+
+		annotation SummarizationSetBy = User
+
+	partition Segments = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    Sheet = Source{[Item="segments",Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"client_id", "segment_type", "segment_type_order", "segment", "segment_order"}),
+				    Renamed = Table.RenameColumns(Selected, {{"client_id", "Client ID"}, {"segment_type", "Segment Type"}, {"segment_type_order", "Segment Type Order"}, {"segment", "Segment"}, {"segment_order", "Segment Order"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Client ID", Int64.Type}, {"Segment Type", type text}, {"Segment Type Order", Int64.Type}, {"Segment", type text}, {"Segment Order", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

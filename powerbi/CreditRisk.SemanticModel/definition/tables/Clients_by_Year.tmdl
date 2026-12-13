@@ -1,0 +1,95 @@
+table Clients_by_Year
+	lineageTag: 0545e60b-ce66-4634-883f-32d851ddb73f
+
+	column 'Client ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f62343e-fedd-4812-bbe1-0af6289d0a1d
+		summarizeBy: none
+		sourceColumn: Client ID
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 87db7a70-16df-4871-8339-57b007e88611
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column P
+		dataType: double
+		formatString: 0.00%
+		lineageTag: a63a16d9-0e4d-4f40-bdaf-d5059dcb65f8
+		summarizeBy: none
+		sourceColumn: P
+
+		annotation SummarizationSetBy = User
+
+	column x
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d0e6f603-b44e-4b2b-8a7c-36daa2b116f7
+		summarizeBy: none
+		sourceColumn: x
+
+		annotation SummarizationSetBy = User
+
+	column 'Expected Loss of Year'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8426f7a4-a56c-420e-8e9f-75e55eb76dd0
+		summarizeBy: none
+		sourceColumn: Expected Loss of Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Default in Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: dba7bc85-b43f-453a-af9b-2b3c5a18ec21
+		summarizeBy: none
+		sourceColumn: Default in Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Loss in Year'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 625311bb-841d-4669-80a3-afe4a588d76e
+		summarizeBy: none
+		sourceColumn: Loss in Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Label'
+		dataType: string
+		lineageTag: 39648742-c37e-4645-a4b1-5e4d97b000f0
+		summarizeBy: none
+		sourceColumn: Year Label
+		sortByColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	partition Clients_by_Year = m
+		mode: import
+		source =
+				let
+				    Source = Table.SelectColumns(Clients, {"Client ID", "P1", "P2", "P3", "P4", "P5", "x1", "x2", "x3", "x4", "x5", "Default Year", "Actual Loss"}),
+				    Years = Table.AddColumn(Source, "Year", each {1..5}),
+				    Expanded = Table.ExpandListColumn(Years, "Year"),
+				    AddP = Table.AddColumn(Expanded, "P", each Record.Field(_, "P" & Text.From([Year])), type number),
+				    AddX = Table.AddColumn(AddP, "x", each Record.Field(_, "x" & Text.From([Year])), type number),
+				    AddEL = Table.AddColumn(AddX, "Expected Loss of Year", each [P] * [x], type number),
+				    AddDefault = Table.AddColumn(AddEL, "Default in Year", each if [Default Year] = [Year] then 1 else 0, Int64.Type),
+				    AddLoss = Table.AddColumn(AddDefault, "Loss in Year", each if [Default Year] = [Year] then [Actual Loss] else 0, type number),
+				    Selected = Table.SelectColumns(AddLoss, {"Client ID", "Year", "P", "x", "Expected Loss of Year", "Default in Year", "Loss in Year"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"Client ID", Int64.Type}, {"Year", Int64.Type}}),
+				    #"Year Label" = Table.AddColumn(Typed, "Year Label", each "Year " & Text.From([Year]), type text)
+				in
+				    #"Year Label"
+
+	annotation PBI_ResultType = Table
+

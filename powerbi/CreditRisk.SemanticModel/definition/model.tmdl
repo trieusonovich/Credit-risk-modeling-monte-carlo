@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["FilePath", "Clients", "Clients_by_Year", "Monte_Carlo", "MC_Summary", "Segments", "Logit_Coefficients", "_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Clients
+ref table Clients_by_Year
+ref table Monte_Carlo
+ref table MC_Summary
+ref table Segments
+ref table Logit_Coefficients
+ref table _Measures
+
