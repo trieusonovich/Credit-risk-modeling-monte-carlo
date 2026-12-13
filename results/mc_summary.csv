@@ -1,0 +1,25 @@
+metric,value,unit
+Number of clients,50000.0,
+Loan portfolio S,16846.3651,VND bn
+"Expected loss EL (analytical, sum of P*x)",602.4098,VND bn
+EL / loan portfolio,3.5759,%
+Number of simulations,10000.0,
+Mean simulated loss,602.2766,VND bn
+Deviation of simulated mean from EL,-0.0221,%
+Standard deviation of loss,11.4444,VND bn
+Standard deviation / EL,1.8998,%
+5% quantile,583.5027,VND bn
+VaR 95%,621.1901,VND bn
+VaR 99%,629.3287,VND bn
+VaR 99.9%,639.2447,VND bn
+Expected shortfall ES 95%,626.1856,VND bn
+Expected shortfall ES 99%,633.5304,VND bn
+Minimum,559.1597,VND bn
+Maximum,650.0929,VND bn
+Unexpected loss UL 95% = VaR 95% - EL,18.7803,VND bn
+Unexpected loss UL 99% = VaR 99% - EL,26.9189,VND bn
+VaR 99% / loan portfolio,3.7357,%
+Actual loss,598.7023,VND bn
+Percentile rank of actual loss,37.58,%
+Mean number of defaults per simulation,4053.2668,
+Actual number of defaults,4033.0,
